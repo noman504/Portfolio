@@ -682,7 +682,7 @@ button { font-family: inherit; cursor: pointer; }
     -webkit-overflow-scrolling: touch;
 }
 
-/* ---- project card: zooms in on hover and swaps to that project's details ---- */
+/* ---- project card: grows on hover and shows the details + a website preview ---- */
 
 .proj-card {
     position: relative;
@@ -690,19 +690,17 @@ button { font-family: inherit; cursor: pointer; }
     scroll-snap-align: start;
     cursor: pointer;
     outline: none;
-    transition: opacity .5s ease, filter .5s ease;
+    transition:
+        flex-basis .65s cubic-bezier(.22, .8, .24, 1),
+        opacity .5s ease,
+        filter .5s ease;
 }
 
-.proj-card:hover,
-.proj-card:focus-visible,
-.proj-card.flipped { z-index: 5; }
-
 .proj-inner {
+    position: relative;
     display: grid;
     height: 100%;
-    min-height: 440px;
-    transform-origin: 50% 50%;
-    transition: transform .6s cubic-bezier(.22, .8, .24, 1);
+    min-height: 500px;
 }
 
 .proj-face {
@@ -721,18 +719,59 @@ button { font-family: inherit; cursor: pointer; }
         box-shadow .6s ease;
 }
 
-/* details layer: hidden until the card is hovered */
+/* details layer (touch / small screens: hidden until tapped) */
 .proj-back {
+    display: none;
+    flex-direction: column;
+    gap: 1.2rem;
     padding: 1.5rem;
-    opacity: 0;
-    transform: translateY(14px);
-    pointer-events: none;
 }
 
-@media (hover: hover) {
+.proj-detail {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+}
 
-    .proj-card:hover .proj-inner,
-    .proj-card:focus-visible .proj-inner { transform: scale(1.12); }
+.proj-shot {
+    flex: 0 0 42%;
+    align-self: center;
+    min-width: 0;
+}
+
+.proj-card.flipped { z-index: 5; }
+
+.proj-card.flipped .proj-front { display: none; }
+
+.proj-card.flipped .proj-back {
+    display: flex;
+    border-color: rgba(241, 255, 60, .45);
+    background: #21211a;
+}
+
+.proj-card.flipped .proj-shot { flex: none; width: 100%; }
+
+/* ---- desktop: mouse + wide screen ---- */
+@media (hover: hover) and (min-width: 761px) {
+
+    .proj-back {
+        display: flex;
+        position: absolute;
+        inset: 0;
+        flex-direction: row;
+        gap: 1.6rem;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(14px);
+        pointer-events: none;
+    }
+
+    .proj-card:hover,
+    .proj-card:focus-visible {
+        z-index: 5;
+        flex-basis: min(780px, 88vw);
+    }
 
     .proj-card:hover .proj-front,
     .proj-card:focus-visible .proj-front { opacity: 0; }
@@ -748,29 +787,81 @@ button { font-family: inherit; cursor: pointer; }
     .proj-card:focus-visible .proj-back {
         opacity: 1;
         transform: translateY(0);
+        transition-delay: .12s;
     }
 
     /* the other projects step back while one is in focus */
+    .gallery:has(.proj-card:hover) { scroll-snap-type: none; }
+
     .gallery:has(.proj-card:hover) .proj-card:not(:hover) {
         opacity: .3;
         filter: blur(1px);
     }
 }
 
-/* tap (touch devices) */
-.proj-card.flipped .proj-inner { transform: scale(1.06); }
+/* ---- website preview (browser frame) ---- */
 
-.proj-card.flipped .proj-front { opacity: 0; }
-
-.proj-card.flipped .proj-face {
-    border-color: rgba(241, 255, 60, .45);
-    background: #21211a;
+.shot-frame {
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 12px;
+    background: #111;
+    box-shadow: 0 25px 50px -22px rgba(0, 0, 0, .9);
 }
 
-.proj-card.flipped .proj-back {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
+.shot-bar {
+    display: flex;
+    gap: 5px;
+    padding: .55rem .75rem;
+    background: #2a2a21;
+}
+
+.shot-bar i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #55543f;
+}
+
+.shot-img {
+    aspect-ratio: 16 / 11;
+    overflow: hidden;
+    background: #15150f;
+}
+
+.shot-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.shot-fallback {
+    display: grid;
+    height: 100%;
+    place-content: center;
+    gap: .4rem;
+    padding: 1rem;
+    text-align: center;
+    background:
+        radial-gradient(circle at 70% 20%, rgba(241, 255, 60, .18), transparent 60%),
+        linear-gradient(135deg, #2a2a1f, #15150f);
+}
+
+.shot-fallback strong {
+    color: var(--yellow);
+    font-family: "Archivo Black", sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: -.04em;
+}
+
+.shot-fallback span {
+    color: #8d8a79;
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
 }
 
 .proj-num {
@@ -1192,6 +1283,180 @@ button { font-family: inherit; cursor: pointer; }
     100% { transform: scale(1.45); opacity: 0; }
 }
 
+
+/* ---- featured videos (under the channel card) ---- */
+
+.yt-videos-label {
+    margin: 3rem 0 1.2rem;
+    color: var(--ink-soft);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+.yt-videos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.video-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--cream-light);
+    transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease;
+}
+
+.video-card:hover,
+.video-card:focus-visible {
+    transform: translateY(-8px);
+    border-color: rgba(23, 22, 15, .3);
+    box-shadow: 0 30px 60px -28px rgba(23, 22, 15, .45);
+    outline: none;
+}
+
+.video-thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--ink);
+}
+
+.video-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s cubic-bezier(.22, .8, .24, 1), filter .5s ease;
+}
+
+.video-thumb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(16, 16, 13, .25) 0%, rgba(16, 16, 13, 0) 40%, rgba(16, 16, 13, .55) 100%);
+    pointer-events: none;
+}
+
+.video-card:hover .video-thumb img,
+.video-card:focus-visible .video-thumb img {
+    transform: scale(1.07);
+    filter: brightness(.85);
+}
+
+.video-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 2;
+    padding: .4rem .8rem;
+    border-radius: 999px;
+    background: var(--yellow);
+    color: var(--ink);
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+}
+
+.video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    width: 74px;
+    height: 74px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #ff0000;
+    color: #fff;
+    box-shadow: 0 14px 34px -8px rgba(255, 0, 0, .6);
+    transform: translate(-50%, -50%);
+    transition: transform .4s cubic-bezier(.22, .8, .24, 1);
+}
+
+.video-play::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, .55);
+    animation: youtubePulse 2.4s ease-out infinite;
+}
+
+.video-play svg {
+    width: 28px;
+    height: 28px;
+    margin-left: 3px;
+}
+
+.video-card:hover .video-play,
+.video-card:focus-visible .video-play {
+    transform: translate(-50%, -50%) scale(1.12);
+}
+
+.video-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.6rem 1.7rem 1.8rem;
+}
+
+.video-body h4 {
+    margin-bottom: .6rem;
+    font-family: "Archivo Black", sans-serif;
+    font-size: 1.7rem;
+    line-height: .98;
+    letter-spacing: -.05em;
+}
+
+.video-body p {
+    margin-bottom: 1.4rem;
+    color: var(--ink-soft);
+    font-size: .87rem;
+    line-height: 1.65;
+}
+
+.video-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    margin-top: auto;
+    padding-bottom: 3px;
+    font-size: .8rem;
+    font-weight: 700;
+    border-bottom: 1px solid var(--ink);
+    align-self: flex-start;
+}
+
+.video-link i {
+    font-style: normal;
+    transition: transform .3s ease;
+}
+
+.video-card:hover .video-link i,
+.video-card:focus-visible .video-link i { transform: translate(3px, -3px); }
+
+@media (max-width: 760px) {
+    .yt-videos { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+    .yt-videos-label { margin-top: 2.2rem; }
+
+    .video-card { border-radius: 20px; }
+
+    .video-play {
+        width: 60px;
+        height: 60px;
+    }
+
+    .video-body { padding: 1.3rem 1.3rem 1.5rem; }
+
+    .video-body h4 { font-size: 1.45rem; }
+}
 
 /* =========================================================
    FAQ

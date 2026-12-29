@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import Certificates from "./Certificates";
 
 /* ---------------------------------------------------------
    DATA
@@ -14,13 +15,23 @@ const NAV_ITEMS = [
   { id: "research", label: "Research" },
   { id: "experience", label: "Experience" },
   { id: "achievements", label: "Achievements" },
+  { id: "certificates", label: "Certificates" },
   { id: "faq", label: "FAQ" },
 ];
 
 /* every section the scroll-spy watches, in page order */
 const SPY_IDS = [
-  "home", "about", "projects", "skills", "research",
-  "experience", "achievements", "youtube", "faq", "contact",
+  "home",
+  "about",
+  "projects",
+  "skills",
+  "research",
+  "experience",
+  "achievements",
+  "certificates",
+  "youtube",
+  "faq",
+  "contact",
 ];
 
 const TIMELINE = [
@@ -56,7 +67,10 @@ const TIMELINE = [
 ];
 
 const EDUCATION = [
-  { label: "B.Sc.", text: "Computer Science & Engineering, Daffodil International University" },
+  {
+    label: "B.Sc.",
+    text: "Computer Science & Engineering, Daffodil International University",
+  },
   { label: "HSC", text: "Dhaka College, Bangladesh" },
   { label: "CGPA", text: "3.80 / 4.00" },
   { label: "Focus", text: "Web Design · AI · Backend · Research" },
@@ -64,8 +78,39 @@ const EDUCATION = [
 
 const PROJECTS = [
   {
-    num: "01",
-    short: "A secure web platform connecting patients and doctors for mental health support.",
+    num: "",
+    image: "/image/projects/turbo.png",
+    short:
+      "A browser-based 3D Bangladeshi racing game. There are multiple missions there as well as if any occurance happen then police take the action against the car. ",
+    tags: ["Game Development", "AI", "Jetson"],
+    title: "Turbo Loop; 3D Racing Game",
+    desc: "Turbo Loop is a browser-based third-person 3D survival game where a stranded young man must cross a dangerous jungle to reach an escape boat. Features 6 progressive levels, each with a unique boss monster, real-time sword combat with combo attacks, blocking, dodging and lock-on targeting, health/stamina systems, checkpoints, cinematic menus and ambient jungle audio.",
+    bullets: [
+      "A browser-based 3D open-world racing game set in Dhaka, featuring Mirpur, Hatirjheel, Gulshan, Dhanmondi Lake and Old Dhaka with rickshaws, CNGs, buses, Bangla signboards and Bangladeshi number plates. It includes free roam, 97 collectible cars, garage customization, 15 race events, police pursuits, photo mode and a real-time graphics lab.",
+    ],
+    stack: "React · CSS · JS · LLM · NLP Vite · Three.js",
+  },
+  {
+    num: "",
+    image: "/image/projects/escape.png",
+    short:
+      "A browser-based third-person 3D survival game where a stranded young man must cross a dangerous jungle to reach an escape boat. Features 6 progressive levels, each with a unique boss monster, real-time sword combat with combo attacks, blocking, dodging and lock-on targeting, health/stamina systems, checkpoints, cinematic menus and ambient jungle audio.",
+    tags: ["Game Development", "AI", "Jetson"],
+    title: "Escape the Forbidden Island; 3D Action-Adventure Game",
+    desc: "Escape the Forbidden Island is a browser-based third-person 3D survival game where a stranded young man must cross a dangerous jungle to reach an escape boat. Features 6 progressive levels, each with a unique boss monster, real-time sword combat with combo attacks, blocking, dodging and lock-on targeting, health/stamina systems, checkpoints, cinematic menus and ambient jungle audio.",
+    bullets: [
+      "6 progressive levels with unique boss monsters",
+      "Real-time sword combat with combo attacks, blocking, dodging and lock-on targeting",
+      "Health and stamina systems with checkpoints",
+      "Cinematic menus and ambient jungle audio. Built with Three.js and Vite, deployed on Vercel — playable directly in the browser with keyboard, mouse, or touch controls.",
+    ],
+    stack: "React · CSS · JS · LLM · NLP Vite · Three.js",
+  },
+  {
+    num: "",
+    image: "/image/projects/faith.png",
+    short:
+      "A secure web platform connecting patients and doctors for mental health support.",
     tags: ["AI", "RAG", "LLM"],
     title: "Faith; A Mental Health Platform",
     desc: "A web platform connecting patients and doctors in a secure, supportive online environment — making professional mental health support more accessible.",
@@ -79,7 +124,8 @@ const PROJECTS = [
     stack: "RAG · LLM · NLP",
   },
   {
-    num: "02",
+    num: "",
+    image: "/image/projects/findmate.png",
     short: "A smart lost & found platform that matches finders and seekers.",
     tags: ["Backend", "AI", "Node.js"],
     title: "FindMate; ALost & Found Platform",
@@ -91,10 +137,133 @@ const PROJECTS = [
       "Clean, accessible UI for easy navigation",
       "Emphasis on user privacy and data accuracy",
     ],
-    stack: "NODE · API · AI",
+    stack: "NODE · API · AI React · CSS · JS",
   },
   {
-    num: "03",
+    num: "",
+    image: "/image/projects/surokkha.png",
+    short:
+      "A woman safety and security platform that helps users report issues and stay informed.",
+    tags: ["Robotics", "AI", "Jetson"],
+    title: "Surokkha; A Woman safety & Security Platform",
+    desc: "A platform that empowers women to report safety concerns, access resources, and stay informed about local safety issues through a user-friendly interface.",
+    bullets: [
+      "Surokkha (সুরক্ষা) is a mobile-first personal-safety web page made mainly for women in Bangladesh.",
+    ],
+    stack: "HTML · CSS · JS",
+  },
+  {
+    num: "",
+    image: "/image/projects/restaurant.png",
+    short:
+      "A QR-based digital menu system where customers scan, browse the menu and order from their table without calling a waiter.",
+    tags: ["Robotics", "AI", "Jetson"],
+    title: "MenuMint; Restaurant Smart Menu and Order system",
+    desc: "MenuMint is a modern restaurant solution that streamlines the ordering process. Customers can scan a QR code, browse the menu, and place orders directly from their table, enhancing convenience and efficiency.",
+    bullets: [
+      "Orders go straight to the kitchen queue, with live menu updates, English/বাংলা support and basic analytics for the restaurant.",
+    ],
+    stack: "React · CSS · JS",
+  },
+  {
+    num: "",
+    image: "/image/projects/farmer.png",
+    short:
+      "A digital platform designed to support farmers with modern tools and resources, providing information on best practices, market prices, and weather forecasts.",
+    tags: ["Robotics", "AI", "Jetson"],
+    title: "KrishiBondhu; Farmer Support Platform",
+    desc: "KrishiBondhu is a digital platform designed to support farmers with modern tools and resources. It provides information on best practices, market prices, and weather forecasts, helping farmers make informed decisions.",
+    bullets: [
+      "Real-time market price updates and weather forecasts for agricultural planning.",
+      "Educational resources and expert advice on crop management and sustainable farming practices.",
+      "Community forums for farmers to share experiences and seek support from peers.",
+    ],
+    stack: "React · CSS · JS",
+  },
+  {
+    num: "",
+    image: "/image/projects/surokkha.png",
+    short:
+      "A woman safety and security platform that helps users report issues and stay informed.",
+    tags: ["Robotics", "AI", "Jetson"],
+    title: "Surokkha; A Woman safety & Security Platform",
+    desc: "A platform that empowers women to report safety concerns, access resources, and stay informed about local safety issues through a user-friendly interface.",
+    bullets: [
+      "Surokkha (সুরক্ষা) is a mobile-first personal-safety web page made mainly for women in Bangladesh.",
+    ],
+    stack: "HTML · CSS · JS",
+  },
+  {
+    num: "",
+    image: "/image/projects/edu.png",
+    short:
+      "A university admission platform for students in Bangladesh where students can get all the information about universities, admission requirements and deadlines.",
+    tags: ["Robotics", "AI", "Jetson"],
+    title: "EduPath BD; A University Admission Platform",
+    desc: "A platform that provides comprehensive information and guidance for students seeking admission to universities in Bangladesh, helping them navigate the application process effectively.",
+    bullets: [
+      "EduPath BD offers a centralized hub for university information, application deadlines, and admission requirements.",
+    ],
+    stack: "HTML · CSS · JS React · Node.js",
+  },
+  {
+    num: "",
+    image: "/image/projects/pdf.png",
+    short:
+      "A website for writing letters and uploading photos, sealed and scheduled to unlock on a future date.",
+    tags: ["Robotics", "AI", "Jetson"],
+    title: "TimeCapsule; Messages to Your Future Self",
+    desc: "A platform that allows users to write letters and upload photos, which are then sealed and scheduled to unlock on a specified future date, creating a digital time capsule experience.",
+    bullets: [
+      "TimeCapsule allows users to create and schedule digital time capsules for their future selves. Built for birthdays, graduations and life milestones, with occasion choices, countdowns and a capsule shelf.",
+    ],
+    stack: "React · CSS · JS",
+  },
+  {
+    num: "",
+    image: "/image/projects/map.png",
+    short:
+      "A personal map that turns memorable places, photos and stories into an interactive geographical timeline.",
+    tags: ["Robotics", "AI", "Jetson"],
+    title: "MemoryMap; Your Life on a Map",
+    desc: "A platform that allows users to create a personal map, turning memorable places, photos and stories into an interactive geographical timeline.",
+    bullets: [
+      "MemoryMap allows users to visualize their life experiences on an interactive map, creating a unique and engaging way to explore their memories. Users can pin memories, replay their journey across the map, and filter memories by year, tag or place.",
+    ],
+    stack: "React · CSS · JS",
+  },
+  {
+    num: "",
+    image: "/image/projects/real_estate.png",
+    short:
+      "A real estate listing platform with advanced search and filtering capabilities.",
+    tags: ["React", "Node.js", "MongoDB"],
+    title: "Linnas Group; A real state Platform",
+    desc: "A comprehensive real estate company that allows users to browse, search, and filter property listings with advanced criteria.",
+    bullets: [
+      "Intuitive property search and filtering",
+      "Interactive map integration for location-based browsing",
+      "User-friendly interface for property management",
+      "Responsive design for seamless mobile experience",
+      "Secure authentication and data protection",
+    ],
+    stack: "REACT · NODE · MONGO",
+  },
+  {
+    num: "",
+    image: "/image/projects/transport.png",
+    short:
+      "A university transport management system for efficient scheduling and tracking.",
+    tags: ["Robotics", "AI", "Jetson"],
+    title:
+      "Dhanmondi Transport Community; A University Transport Management System",
+    desc: "A Website of Daffodil International University Dhanmondi Transport Community that helps students and staff manage transport schedules, track vehicles, get updated all the time, get in touch with the authority and report issues efficiently.",
+    bullets: [],
+    stack: "HTML · CSS · JS",
+  },
+  {
+    num: "",
+    image: "/image/projects/face.png",
     short: "A computer-vision tool that analyzes and rates facial features.",
     tags: ["Java", "Spring Boot", "PostgreSQL"],
     title: "Face Rating; A Image Analysis Tool",
@@ -108,25 +277,35 @@ const PROJECTS = [
     ],
     stack: "JAVA · SPRING · SQL",
   },
-  {
-    num: "04",
-    short: "A tool that finds and reduces bugs through automated analysis.",
-    tags: ["Robotics", "AI", "Jetson"],
-    title: "Bug Reducer; A Code Quality Tool",
-    desc: "A tool designed to identify and reduce bugs in software codebases through automated analysis and intelligent suggestions.",
-    bullets: [],
-    stack: "ROBOTICS · AI",
-  },
 ];
 
 const SKILLS = [
-  { title: "AI / Machine Learning", text: "RAG, LLM applications, NLP, machine learning and AI workflows." },
-  { title: "Backend Engineering", text: "Node.js, Java, Spring Boot, REST APIs and backend architecture." },
+  {
+    title: "AI / Machine Learning",
+    text: "RAG, LLM applications, NLP, machine learning and AI workflows.",
+  },
+  {
+    title: "Backend Engineering",
+    text: "Node.js, Java, Spring Boot, REST APIs and backend architecture.",
+  },
   { title: "Frontend", text: "React, JavaScript, HTML, CSS and Vite." },
-  { title: "Databases", text: "PostgreSQL, MySQL, MongoDB and database design." },
-  { title: "Soft Skills", text: "Problem-Solving, Critical Thinking, Leadership, Communication, Teamwork, Decision-Making, Adaptability, Time Management" },
-  { title: "Design & Tools", text: "Figma, Canva, Git, GitHub, VS Code, IntelliJ" },
-  { title: "Computational Research", text: "DFT, computational materials science, materials informatics, data analysis and scientific computing.", wide: true },
+  {
+    title: "Databases",
+    text: "PostgreSQL, MySQL, MongoDB and database design.",
+  },
+  {
+    title: "Soft Skills",
+    text: "Problem-Solving, Critical Thinking, Leadership, Communication, Teamwork, Decision-Making, Adaptability, Time Management",
+  },
+  {
+    title: "Design & Tools",
+    text: "Figma, Canva, Git, GitHub, VS Code, IntelliJ",
+  },
+  {
+    title: "Computational Research",
+    text: "DFT, computational materials science, materials informatics, data analysis and scientific computing.",
+    wide: true,
+  },
 ];
 
 const RESEARCH_NUMBERS = [
@@ -151,11 +330,37 @@ const EXPERIENCE = [
 ];
 
 const ACHIEVEMENTS = [
-  { year: "2024", text: "Participate International Collegiate Programming Contest (ICPC) — Dhaka Regional" },
+  {
+    year: "2024",
+    text: "Participate International Collegiate Programming Contest (ICPC) — Dhaka Regional",
+  },
   { year: "2025", text: "Mars Rover Simulation Competition — At AUST" },
-  { year: "2025", text: "Unlock the Algorithm programming Competition — At DIU" },
+  {
+    year: "2025",
+    text: "Unlock the Algorithm programming Competition — At DIU",
+  },
   { year: "2025", text: "Runners-up — Debate for Democracy, ATN Bangla" },
-  { year: "2018", text: "Champion — Project Display, EUSC National Science Fest" },
+  {
+    year: "2018",
+    text: "Champion — Project Display, EUSC National Science Fest",
+  },
+];
+
+const VIDEOS = [
+  {
+    badge: "Video Resume",
+    title: "Meet Noman",
+    text: "A short introduction to who I am, what I build and where I am heading.",
+    id: "zWYlbwI-wGU",
+    url: "https://youtu.be/zWYlbwI-wGU",
+  },
+  {
+    badge: "Runners-up · ATN Bangla",
+    title: "Debate for Democracy",
+    text: "My performance in ATN Bangla's Debate for Democracy, where I secured the Runners-up trophy.",
+    id: "StqJ9gMRiGI",
+    url: "https://www.youtube.com/watch?v=StqJ9gMRiGI&t=1772s",
+  },
 ];
 
 const FAQS = [
@@ -183,6 +388,35 @@ const FAQS = [
 
 const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
 const smooth = (t) => t * t * (3 - 2 * t);
+
+/* project preview: shows the screenshot, or a neat placeholder if the file is missing */
+function ProjectShot({ src, title }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className="shot-frame">
+      <div className="shot-bar">
+        <i></i>
+        <i></i>
+        <i></i>
+      </div>
+      <div className="shot-img">
+        {failed ? (
+          <div className="shot-fallback">
+            <strong>{title.split(";")[0]}</strong>
+            <span>Website preview</span>
+          </div>
+        ) : (
+          <img
+            src={src}
+            alt={`${title} — website preview`}
+            loading="lazy"
+            onError={() => setFailed(true)}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
 
 /* ---------------------------------------------------------
    APP
@@ -238,8 +472,8 @@ export default function App() {
         const total = rect.height - window.innerHeight;
         const p = total > 0 ? clamp(-rect.top / total) : 1;
 
-        const zoom = Math.pow(14, p);                      // name zooms toward the viewer
-        const drop = smooth(clamp(p / 0.8)) * 130;         // photo slides down (% of its height)
+        const zoom = Math.pow(14, p); // name zooms toward the viewer
+        const drop = smooth(clamp(p / 0.8)) * 130; // photo slides down (% of its height)
         const nameOpacity = p < 0.7 ? 1 : 1 - clamp((p - 0.7) / 0.3);
 
         hero.style.setProperty("--zoom", zoom.toFixed(4));
@@ -304,7 +538,10 @@ export default function App() {
       item.addEventListener("toggle", handler);
       handlers.set(item, handler);
     });
-    return () => items.forEach((item) => item.removeEventListener("toggle", handlers.get(item)));
+    return () =>
+      items.forEach((item) =>
+        item.removeEventListener("toggle", handlers.get(item)),
+      );
   }, []);
 
   const handleCopyEmail = async () => {
@@ -336,11 +573,33 @@ export default function App() {
     window.setTimeout(() => setCopied(false), 1600);
   };
 
-  /* touch devices have no hover: tap a project to flip it, tap again to close */
+  /* desktop (mouse + wide screen) uses hover; touch / small screens use tap */
+  const DESKTOP_HOVER = "(hover: hover) and (min-width: 761px)";
+  const hoverTimer = useRef(null);
+
   const handleProjectTap = (num) => {
-    if (!window.matchMedia("(hover: none)").matches) return;
+    if (window.matchMedia(DESKTOP_HOVER).matches) return;
     setOpenProject((current) => (current === num ? null : num));
   };
+
+  /* when a card grows near the edge of the gallery, scroll it fully into view */
+  const handleProjectEnter = (event) => {
+    if (!window.matchMedia(DESKTOP_HOVER).matches) return;
+    const card = event.currentTarget;
+    window.clearTimeout(hoverTimer.current);
+    hoverTimer.current = window.setTimeout(() => {
+      const gallery = card.parentElement;
+      if (!gallery) return;
+      const c = card.getBoundingClientRect();
+      const g = gallery.getBoundingClientRect();
+      if (c.right > g.right - 8)
+        gallery.scrollBy({ left: c.right - g.right + 28, behavior: "smooth" });
+      else if (c.left < g.left + 8)
+        gallery.scrollBy({ left: c.left - g.left - 28, behavior: "smooth" });
+    }, 700);
+  };
+
+  const handleProjectLeave = () => window.clearTimeout(hoverTimer.current);
 
   const handleNavClick = () => {
     if (window.matchMedia("(max-width: 1000px)").matches) closeMobileSidebar();
@@ -349,7 +608,10 @@ export default function App() {
   return (
     <>
       {/* PAGE LOADER */}
-      <div className={`page-loader${loaderLoaded ? " loaded" : ""}`} id="pageLoader">
+      <div
+        className={`page-loader${loaderLoaded ? " loaded" : ""}`}
+        id="pageLoader"
+      >
         <div className="loader-name">
           NOMAN<span>.</span>
         </div>
@@ -369,26 +631,43 @@ export default function App() {
           </a>
           <div className="sb-top-actions">
             <div className="sb-socials">
-              <a href="https://www.linkedin.com/in/noman-ibna-billal-716491301/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <a
+                href="https://www.linkedin.com/in/noman-ibna-billal-716491301/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
                 in
               </a>
-              <a href="https://github.com/noman504" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <a
+                href="https://github.com/noman504"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+              >
                 gh
               </a>
             </div>
-            <button className="sb-close" id="sidebarClose" onClick={closeMobileSidebar} aria-label="Close menu" type="button">
+            <button
+              className="sb-close"
+              id="sidebarClose"
+              onClick={closeMobileSidebar}
+              aria-label="Close menu"
+              type="button"
+            >
               ×
             </button>
           </div>
         </div>
 
         <p className="sb-tag">
-          Building intelligent systems at the intersection of software engineering, AI and research.
+          Building intelligent systems at the intersection of software
+          engineering, AI and research.
         </p>
 
         <div className="sb-stats">
           <div className="sb-stat">
-            <span>05+</span>
+            <span>10+</span>
             Projects
           </div>
           <div className="sb-stat">
@@ -422,7 +701,11 @@ export default function App() {
           Say Hello ↗
         </a>
       </aside>
-      <div className={`sidebar-backdrop${mobileOpen ? " visible" : ""}`} id="sidebarBackdrop" onClick={closeMobileSidebar}></div>
+      <div
+        className={`sidebar-backdrop${mobileOpen ? " visible" : ""}`}
+        id="sidebarBackdrop"
+        onClick={closeMobileSidebar}
+      ></div>
 
       {/* HERO — only the name and the photo; scroll-driven */}
       <header className="hero" id="home" ref={heroRef}>
@@ -440,7 +723,9 @@ export default function App() {
             <button
               className={`menu-toggle${menuOpen ? " open" : ""}`}
               id="menuToggle"
-              onClick={() => (mobileOpen ? closeMobileSidebar() : openMobileSidebar())}
+              onClick={() =>
+                mobileOpen ? closeMobileSidebar() : openMobileSidebar()
+              }
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               type="button"
@@ -494,10 +779,12 @@ export default function App() {
             <span>Intelligent Software.</span>
           </h2>
           <p className="section-lede">
-            My background combines computational science and Full Stack Web Development. Today, I am focused on Web
-            Design and building AI-powered applications, reliable backend systems and data analysis. Teaching is the
-            other side of me. Through my YouTube channel Concept Genix, I break down complex concepts so students can
-            actually understand and enjoy them. My motto: "Learn, Explore, Lead."
+            My background combines computational science and Full Stack Web
+            Development. Today, I am focused on Web Design and building
+            AI-powered applications, reliable backend systems and data analysis.
+            Teaching is the other side of me. Through my YouTube channel Concept
+            Genix, I break down complex concepts so students can actually
+            understand and enjoy them. My motto: "Learn, Explore, Lead."
           </p>
 
           <div className="timeline">
@@ -534,7 +821,8 @@ export default function App() {
             <span>made to solve.</span>
           </h2>
           <p className="section-lede section-lede-dark">
-            A selection of software, AI and robotics projects built through practical experimentation.
+            A selection of software, AI and robotics projects built through
+            practical experimentation.
           </p>
 
           <div className="gallery">
@@ -544,6 +832,8 @@ export default function App() {
                 key={project.num}
                 tabIndex={0}
                 onClick={() => handleProjectTap(project.num)}
+                onMouseEnter={handleProjectEnter}
+                onMouseLeave={handleProjectLeave}
               >
                 <div className="proj-inner">
                   {/* FRONT — only the name and a light line */}
@@ -557,19 +847,28 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* BACK — every detail of the project */}
+                  {/* BACK — every detail of the project + its website preview */}
                   <div className="proj-face proj-back">
-                    <span className="proj-num">{project.num}</span>
-                    <div className="proj-tags">
-                      {project.tags.map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
+                    <div className="proj-detail">
+                      <span className="proj-num">{project.num}</span>
+                      <div className="proj-tags">
+                        {project.tags.map((tag) => (
+                          <span key={tag}>{tag}</span>
+                        ))}
+                      </div>
+                      <h3>{project.title}</h3>
+                      <p>
+                        {project.bullets.length
+                          ? `${project.desc}\n\n${project.bullets.join("\n")}`
+                          : project.desc}
+                      </p>
+                      <div className="proj-bottom">
+                        <span>{project.stack}</span>
+                        <span>↗</span>
+                      </div>
                     </div>
-                    <h3>{project.title}</h3>
-                    <p>{project.bullets.length ? `${project.desc}\n\n${project.bullets.join("\n")}` : project.desc}</p>
-                    <div className="proj-bottom">
-                      <span>{project.stack}</span>
-                      <span>↗</span>
+                    <div className="proj-shot">
+                      <ProjectShot src={project.image} title={project.title} />
                     </div>
                   </div>
                 </div>
@@ -587,13 +886,19 @@ export default function App() {
             <span>to the table.</span>
           </h2>
           <p className="section-lede">
-            A combination of software engineering, AI, computational research and analytical problem solving.
+            A combination of software engineering, AI, computational research
+            and analytical problem solving.
           </p>
 
           <div className="cap-grid">
             {SKILLS.map((skill, i) => (
-              <div className={`cap-card${skill.wide ? " cap-wide" : ""}`} key={skill.title}>
-                <span className="cap-number">{String(i + 1).padStart(2, "0")}</span>
+              <div
+                className={`cap-card${skill.wide ? " cap-wide" : ""}`}
+                key={skill.title}
+              >
+                <span className="cap-number">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <h4>{skill.title}</h4>
                 <p>{skill.text}</p>
               </div>
@@ -610,16 +915,18 @@ export default function App() {
             <span>machine learning.</span>
           </h2>
           <p className="section-lede">
-            Research focused on leveraging data analysis, machine learning, and computational biology to understand
-            biological systems and contribute meaningful insights to the scientific community.
+            Research focused on leveraging data analysis, machine learning, and
+            computational biology to understand biological systems and
+            contribute meaningful insights to the scientific community.
           </p>
 
           <div className="research-card">
             <div className="research-heading">
               <span>01 / RESEARCH PROJECT</span>
               <h3>
-                An AI-Based Skin Health Analysis and Personalized Skincare Recommendation System Using Image
-                Processing, Environmental Context, and Conversational AI
+                An AI-Based Skin Health Analysis and Personalized Skincare
+                Recommendation System Using Image Processing, Environmental
+                Context, and Conversational AI
               </h3>
             </div>
             <div className="research-numbers">
@@ -631,9 +938,10 @@ export default function App() {
               ))}
             </div>
             <p className="research-description">
-              Constructed a candidate dataset, performed DFT calculations and investigated mechanical, dynamical and
-              thermodynamic properties. Machine learning models were developed to predict properties for remaining
-              candidates.
+              Constructed a candidate dataset, performed DFT calculations and
+              investigated mechanical, dynamical and thermodynamic properties.
+              Machine learning models were developed to predict properties for
+              remaining candidates.
             </p>
           </div>
 
@@ -689,13 +997,22 @@ export default function App() {
           </div>
         </section>
 
+        <Certificates />
+
         {/* YOUTUBE */}
         <section id="youtube">
           <div className="section-container">
             <div className="youtube-card">
               <div className="youtube-icon-wrapper">
                 <div className="youtube-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path>
                     <path d="m10 15 5-3-5-3z"></path>
                   </svg>
@@ -704,17 +1021,71 @@ export default function App() {
               <div className="youtube-content">
                 <h3 className="youtube-title">Concept Genix</h3>
                 <p className="youtube-description">
-                  I run a YouTube channel where I make CSE academic concepts genuinely easy to understand. My belief:
-                  education should ignite curiosity, not kill it. Every video is designed to make learning feel like
-                  exploration.
+                  I run a YouTube channel where I make CSE academic concepts
+                  genuinely easy to understand. My belief: education should
+                  ignite curiosity, not kill it. Every video is designed to make
+                  learning feel like exploration.
                 </p>
-                <a href="https://www.youtube.com/@ConceptGenix" target="_blank" rel="noopener noreferrer" className="btn youtube-btn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="18" height="18">
+                <a
+                  href="https://www.youtube.com/@ConceptGenix"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn youtube-btn"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    width="18"
+                    height="18"
+                  >
                     <polygon points="5 3 19 12 5 21 5 3"></polygon>
                   </svg>
                   Visit the Channel
                 </a>
               </div>
+            </div>
+
+            <p className="yt-videos-label">FEATURED VIDEOS</p>
+            <div className="yt-videos">
+              {VIDEOS.map((video) => (
+                <a
+                  className="video-card"
+                  href={video.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  key={video.id}
+                  aria-label={`Watch ${video.title} on YouTube`}
+                >
+                  <div className="video-thumb">
+                    <img
+                      src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                      alt=""
+                      loading="lazy"
+                    />
+                    <span className="video-badge">{video.badge}</span>
+                    <span className="video-play">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
+                      </svg>
+                    </span>
+                  </div>
+                  <div className="video-body">
+                    <h4>{video.title}</h4>
+                    <p>{video.text}</p>
+                    <span className="video-link">
+                      Watch on YouTube <i>↗</i>
+                    </span>
+                  </div>
+                </a>
+              ))}
             </div>
           </div>
         </section>
@@ -747,7 +1118,8 @@ export default function App() {
               <p className="eyebrow">HAVE SOMETHING IN MIND?</p>
               <h2 className="section-title">Let's talk.</h2>
               <p className="section-lede">
-                Open to AI engineering, backend development, research collaborations and interesting projects.
+                Open to AI engineering, backend development, research
+                collaborations and interesting projects.
               </p>
             </div>
             <a href={`mailto:${EMAIL}`} className="btn btn-solid">
@@ -771,10 +1143,18 @@ export default function App() {
           </div>
 
           <div className="contact-socials">
-            <a href="https://www.linkedin.com/in/noman-ibna-billal-716491301/" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://www.linkedin.com/in/noman-ibna-billal-716491301/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               LinkedIn ↗
             </a>
-            <a href="https://www.facebook.com/share/1ZKggDcYnH/" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://www.facebook.com/share/1ZKggDcYnH/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Facebook ↗
             </a>
           </div>
