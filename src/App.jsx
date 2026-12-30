@@ -84,11 +84,11 @@ const PROJECTS = [
       "A browser-based 3D Bangladeshi racing game. There are multiple missions there as well as if any occurance happen then police take the action against the car. ",
     tags: ["Game Development", "AI", "Jetson"],
     title: "Turbo Loop; 3D Racing Game",
-    desc: "Turbo Loop is a browser-based third-person 3D survival game where a stranded young man must cross a dangerous jungle to reach an escape boat. Features 6 progressive levels, each with a unique boss monster, real-time sword combat with combo attacks, blocking, dodging and lock-on targeting, health/stamina systems, checkpoints, cinematic menus and ambient jungle audio.",
+    desc: "Turbo Loop is a browser-based third-person 3D open-world racing game set in Dhaka, featuring Mirpur, Hatirjheel, Gulshan, Dhanmondi Lake and Old Dhaka with rickshaws, CNGs, buses, Bangla signboards and Bangladeshi number plates. It includes free roam, 97 collectible cars, garage customization, 15 race events, police pursuits, photo mode and a real-time graphics lab.",
     bullets: [
       "A browser-based 3D open-world racing game set in Dhaka, featuring Mirpur, Hatirjheel, Gulshan, Dhanmondi Lake and Old Dhaka with rickshaws, CNGs, buses, Bangla signboards and Bangladeshi number plates. It includes free roam, 97 collectible cars, garage customization, 15 race events, police pursuits, photo mode and a real-time graphics lab.",
     ],
-    stack: "React · CSS · JS · LLM · NLP Vite · Three.js",
+    stack: "React · CSS · JS · LLM ",
   },
   {
     num: "",
@@ -128,7 +128,7 @@ const PROJECTS = [
     image: "/image/projects/findmate.png",
     short: "A smart lost & found platform that matches finders and seekers.",
     tags: ["Backend", "AI", "Node.js"],
-    title: "FindMate; ALost & Found Platform",
+    title: "FindMate; A Lost & Found Platform",
     desc: "A smart platform that helps people report and recover lost items by connecting finders and seekers through an intelligent matching database.",
     bullets: [
       "Separate submission forms for lost and found items",
@@ -182,14 +182,14 @@ const PROJECTS = [
   },
   {
     num: "",
-    image: "/image/projects/surokkha.png",
+    image: "/image/projects/brick.png",
     short:
-      "A woman safety and security platform that helps users report issues and stay informed.",
+      "A construction and restaurant management platform where users can streamline their operations. As well as manage construction projects and restaurant operations efficiently.",
     tags: ["Robotics", "AI", "Jetson"],
-    title: "Surokkha; A Woman safety & Security Platform",
-    desc: "A platform that empowers women to report safety concerns, access resources, and stay informed about local safety issues through a user-friendly interface.",
+    title: "Brick & Basil; A construction and Restaurant Management Platform",
+    desc: "A platform that provides comprehensive tools for managing construction projects and restaurant operations, streamlining workflows and improving efficiency.",
     bullets: [
-      "Surokkha (সুরক্ষা) is a mobile-first personal-safety web page made mainly for women in Bangladesh.",
+      "Brick & Basil offers integrated solutions for both construction project management and restaurant operations.",
     ],
     stack: "HTML · CSS · JS",
   },
