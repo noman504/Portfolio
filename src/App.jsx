@@ -185,7 +185,7 @@ const PROJECTS = [
     image: "/image/projects/face.png",
     short: "A computer-vision tool that analyzes and rates facial features.",
     tags: ["Java", "Spring Boot", "PostgreSQL"],
-    title: "Face Rating; A Image Analysis Tool",
+    title: "Face Rating; A Image Analysis Tool. This tool analyze the facial features and give a rating based on the symmetry, proportion and other factors.",
     desc: "An interactive web application that analyzes facial features using computer vision and ML algorithms to provide detailed rating insights and aesthetic recommendations.",
     bullets: [
       "Real-time facial feature detection",
