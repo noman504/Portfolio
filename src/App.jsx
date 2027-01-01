@@ -180,6 +180,22 @@ const PROJECTS = [
     ],
     stack: "React · CSS · JS",
   },
+    {
+    num: "",
+    image: "/image/projects/face.png",
+    short: "A computer-vision tool that analyzes and rates facial features.",
+    tags: ["Java", "Spring Boot", "PostgreSQL"],
+    title: "Face Rating; A Image Analysis Tool",
+    desc: "An interactive web application that analyzes facial features using computer vision and ML algorithms to provide detailed rating insights and aesthetic recommendations.",
+    bullets: [
+      "Real-time facial feature detection",
+      "ML-based symmetry and proportion analysis",
+      "Detailed scoring across multiple dimensions",
+      "Comparison with celebrity references",
+      "Privacy-first architecture with local processing",
+    ],
+    stack: "JAVA · SPRING · SQL",
+  },
   {
     num: "",
     image: "/image/projects/brick.png",
@@ -261,22 +277,7 @@ const PROJECTS = [
     bullets: [],
     stack: "HTML · CSS · JS",
   },
-  {
-    num: "",
-    image: "/image/projects/face.png",
-    short: "A computer-vision tool that analyzes and rates facial features.",
-    tags: ["Java", "Spring Boot", "PostgreSQL"],
-    title: "Face Rating; A Image Analysis Tool",
-    desc: "An interactive web application that analyzes facial features using computer vision and ML algorithms to provide detailed rating insights and aesthetic recommendations.",
-    bullets: [
-      "Real-time facial feature detection",
-      "ML-based symmetry and proportion analysis",
-      "Detailed scoring across multiple dimensions",
-      "Comparison with celebrity references",
-      "Privacy-first architecture with local processing",
-    ],
-    stack: "JAVA · SPRING · SQL",
-  },
+
 ];
 
 const SKILLS = [
